@@ -86,7 +86,7 @@
         if (typeof window.gtag === 'function') window.gtag('event', event, { platform: platform });
         var body = JSON.stringify(payload);
         if (nav.sendBeacon && nav.sendBeacon('/api/track', new Blob([body], { type: 'application/json' }))) return;
-        fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true });
+        fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function () { /* blocked or offline */ });
       } catch (e) { /* tracking must never break the page */ }
     }
 

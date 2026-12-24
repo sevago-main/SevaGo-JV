@@ -12,7 +12,7 @@
     try {
       var body = JSON.stringify({ event: a.getAttribute('data-track'), platform: platform, sessionId: sid, source: 'seo:' + location.pathname.slice(0, 50) });
       if (!(navigator.sendBeacon && navigator.sendBeacon('/api/track', new Blob([body], { type: 'application/json' })))) {
-        fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true });
+        fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function () { /* blocked or offline */ });
       }
     } catch (err) { /* never block navigation */ }
   });
