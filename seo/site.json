@@ -2,16 +2,28 @@
   "origin": "https://sevago.co.in",
   "orgName": "SevaGo Technologies Private Limited",
   "brand": "SevaGo",
+  "cin": "U63112TZ2026PTC040779",
   "email": "team@sevago.co.in",
+  "address": {
+    "streetAddress": "Survey No. 688/1A1A2C, Kurichi Village, Eachanari, Coimbatore South",
+    "addressLocality": "Coimbatore",
+    "addressRegion": "Tamil Nadu",
+    "postalCode": "641021",
+    "addressCountry": "IN"
+  },
+  "social": [
+    "https://www.instagram.com/sevago.india/",
+    "https://www.linkedin.com/company/sevagoindia/"
+  ],
   "playPoster": "https://play.google.com/store/apps/details?id=com.sevago.app&hl=en_IN",
   "playPartner": "https://play.google.com/store/apps/details?id=in.sevago.partner&hl=en_IN",
   "verification": {
     "google": "",
     "bing": ""
   },
+  "updated": "2026-12-24",
   "staticPages": [
     { "path": "/privacy", "lastmod": "2026-10-21", "priority": "0.3" },
-    { "path": "/terms", "lastmod": "2026-10-21", "priority": "0.3" },
-    { "path": "/careers", "lastmod": "2026-09-13", "priority": "0.5" }
+    { "path": "/terms", "lastmod": "2026-10-21", "priority": "0.3" }
   ]
 }

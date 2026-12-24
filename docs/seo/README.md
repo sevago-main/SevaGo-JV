@@ -2,6 +2,10 @@
 
 Prepared 24 Nov 2026. **Read "What this does not contain" first.**
 
+> **Update, 24 Dec 2026:** the site was rebuilt. Pages now come from `seo/content/` through
+> `scripts/build-seo.js` (`seo/pages.js` no longer exists), share images from `scripts/share-images.js`,
+> and styles from `seo/site.css`. Sections 2 and 3 below describe the earlier November build.
+
 ## What this does not contain (and why)
 
 | Asked for | Status |

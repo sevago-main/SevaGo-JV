@@ -1,59 +1,185 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://sevago.co.in/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sevago.co.in/"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://sevago.co.in/ta"/>
+    <xhtml:link rel="alternate" hreflang="kn" href="https://sevago.co.in/kn"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sevago.co.in/"/>
+  </url>
+  <url>
+    <loc>https://sevago.co.in/how-it-works</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sevago.co.in/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://sevago.co.in/ta/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="kn" href="https://sevago.co.in/kn/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sevago.co.in/how-it-works"/>
+  </url>
+  <url>
+    <loc>https://sevago.co.in/ai-assisted-posting</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sevago.co.in/safety</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sevago.co.in/services/queue-standing</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sevago.co.in/services/pickup-and-drop</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sevago.co.in/services/document-help</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sevago.co.in/services/care-and-assistance</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sevago.co.in/bengaluru</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sevago.co.in/partner</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sevago.co.in/faq</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sevago.co.in/faq"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://sevago.co.in/ta/faq"/>
+    <xhtml:link rel="alternate" hreflang="kn" href="https://sevago.co.in/kn/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sevago.co.in/faq"/>
+  </url>
+  <url>
+    <loc>https://sevago.co.in/contact</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sevago.co.in/careers</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://sevago.co.in/coimbatore</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://sevago.co.in/coimbatore/errand-services</loc>
-    <lastmod>2026-11-24</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://sevago.co.in/coimbatore/queue-standing-services</loc>
-    <lastmod>2026-11-24</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://sevago.co.in/coimbatore/document-pickup-delivery</loc>
-    <lastmod>2026-11-24</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://sevago.co.in/coimbatore/personal-assistance</loc>
-    <lastmod>2026-11-24</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://sevago.co.in/coimbatore/odd-jobs</loc>
-    <lastmod>2026-11-24</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://sevago.co.in/coimbatore/part-time-jobs</loc>
-    <lastmod>2026-11-24</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://sevago.co.in/coimbatore/saravanampatti</loc>
-    <lastmod>2026-11-24</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://sevago.co.in/coimbatore/rs-puram</loc>
-    <lastmod>2026-11-24</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://sevago.co.in/coimbatore/peelamedu</loc>
-    <lastmod>2026-11-24</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sevago.co.in/ta</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sevago.co.in/"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://sevago.co.in/ta"/>
+    <xhtml:link rel="alternate" hreflang="kn" href="https://sevago.co.in/kn"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sevago.co.in/"/>
+  </url>
+  <url>
+    <loc>https://sevago.co.in/ta/how-it-works</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sevago.co.in/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://sevago.co.in/ta/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="kn" href="https://sevago.co.in/kn/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sevago.co.in/how-it-works"/>
+  </url>
+  <url>
+    <loc>https://sevago.co.in/ta/faq</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sevago.co.in/faq"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://sevago.co.in/ta/faq"/>
+    <xhtml:link rel="alternate" hreflang="kn" href="https://sevago.co.in/kn/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sevago.co.in/faq"/>
+  </url>
+  <url>
+    <loc>https://sevago.co.in/kn</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sevago.co.in/"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://sevago.co.in/ta"/>
+    <xhtml:link rel="alternate" hreflang="kn" href="https://sevago.co.in/kn"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sevago.co.in/"/>
+  </url>
+  <url>
+    <loc>https://sevago.co.in/kn/how-it-works</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sevago.co.in/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://sevago.co.in/ta/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="kn" href="https://sevago.co.in/kn/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sevago.co.in/how-it-works"/>
+  </url>
+  <url>
+    <loc>https://sevago.co.in/kn/faq</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sevago.co.in/faq"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://sevago.co.in/ta/faq"/>
+    <xhtml:link rel="alternate" hreflang="kn" href="https://sevago.co.in/kn/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sevago.co.in/faq"/>
   </url>
   <url>
     <loc>https://sevago.co.in/privacy</loc>
@@ -64,10 +190,5 @@
     <loc>https://sevago.co.in/terms</loc>
     <lastmod>2026-10-21</lastmod>
     <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://sevago.co.in/careers</loc>
-    <lastmod>2026-09-13</lastmod>
-    <priority>0.5</priority>
   </url>
 </urlset>
