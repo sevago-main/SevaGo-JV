@@ -4,8 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const { pages } = require('../seo/pages');
-const { urlOf } = require('../scripts/build-seo');
+const { pages, fileOf, urlOf, shareKey } = require('../scripts/build-seo');
 
 const ROOT = path.join(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -19,51 +18,69 @@ const htmlFiles = () => {
   walk(ROOT);
   return out;
 };
+const ldOf = (html) => JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1])['@graph'];
+/** Visible text only: no styles, scripts or tags. */
+const textOf = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
+const exists = (urlPath) => {
+  const p = urlPath.replace(/^\//, '').replace(/\/$/, '');
+  if (p === '') return 'index.html';
+  for (const c of [p, p + '.html', p + '/index.html']) if (fs.existsSync(path.join(ROOT, c)) && fs.statSync(path.join(ROOT, c)).isFile()) return c;
+  return null;
+};
 
 test('generated pages, sitemap and robots.txt are up to date (run: node scripts/build-seo.js)', () => {
   execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'build-seo.js'), '--check'], { stdio: 'pipe' });
 });
 
-test('every landing page has a unique title/description, one h1, canonical and valid JSON-LD', () => {
+test('every page has a unique title and description, one h1, canonical, share image and matching JSON-LD', () => {
   const titles = new Set(), descs = new Set();
   for (const p of pages) {
-    const file = p.slug ? `coimbatore/${p.slug}.html` : 'coimbatore/index.html';
-    const html = read(file);
-    assert.ok(p.title.length <= 70, p.slug + ' title too long: ' + p.title.length);
-    assert.ok(p.description.length >= 70 && p.description.length <= 160, p.slug + ' description length ' + p.description.length);
+    const file = fileOf(p), html = read(file);
+    assert.ok(p.title.length <= 70, file + ' title too long: ' + p.title.length);
+    assert.ok(p.description.length >= 70 && p.description.length <= 160, file + ' description length ' + p.description.length);
     assert.ok(!titles.has(p.title) && !descs.has(p.description), 'duplicate title/description on ' + file);
     titles.add(p.title); descs.add(p.description);
     assert.equal((html.match(/<h1>/g) || []).length, 1, file + ' h1 count');
-    assert.ok(html.includes(`<link rel="canonical" href="https://sevago.co.in${urlOf(p)}">`), file + ' canonical');
-    const ld = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1]);
-    const types = ld['@graph'].map((x) => x['@type']);
-    for (const t of ['BreadcrumbList', 'Service', 'WebPage', 'FAQPage']) assert.ok(types.includes(t), file + ' missing ' + t);
-    const faq = ld['@graph'].find((x) => x['@type'] === 'FAQPage');
-    assert.equal(faq.mainEntity.length, (html.match(/<details>/g) || []).length, file + ' FAQ schema must match visible FAQ');
-    assert.ok(!/aggregateRating|"Review"/.test(html), file + ' must not contain review/rating markup');
+    assert.ok(html.includes(`<link rel="canonical" href="${urlOf(p)}">`), file + ' canonical');
+    assert.ok(fs.existsSync(path.join(ROOT, 'assets', 'og', shareKey(p) + '.png')), file + ' share image (node scripts/share-images.js)');
+    const graph = ldOf(html);
+    const types = graph.map((x) => x['@type']);
+    for (const t of ['Organization', 'WebPage']) assert.ok(types.includes(t), file + ' missing ' + t);
+    if (!p.home) assert.ok(types.includes('BreadcrumbList'), file + ' missing BreadcrumbList');
+    const faq = graph.find((x) => x['@type'] === 'FAQPage');
+    assert.equal(faq ? faq.mainEntity.length : 0, (html.match(/<details><summary>/g) || []).length, file + ' FAQ schema must match visible FAQ');
+    assert.ok(!/aggregateRating|"Review"/.test(html), file + ' must not contain review or rating markup');
   }
 });
 
-test('sitemap lists every landing page and robots.txt points to it', () => {
+test('structured data covers both apps and each city', () => {
+  assert.equal(ldOf(read('index.html')).filter((x) => x['@type'] === 'SoftwareApplication').length, 2);
+  for (const f of ['bengaluru.html', 'coimbatore/index.html']) {
+    const biz = ldOf(read(f)).find((x) => x['@type'] === 'LocalBusiness');
+    assert.ok(biz && biz.name && biz.address.addressLocality, f + ' LocalBusiness');
+  }
+});
+
+test('translated pages link each other with hreflang and are marked as drafts', () => {
+  for (const [en, ta, kn] of [['index.html', 'ta/index.html', 'kn/index.html'], ['how-it-works.html', 'ta/how-it-works.html', 'kn/how-it-works.html'], ['faq.html', 'ta/faq.html', 'kn/faq.html']]) {
+    for (const f of [en, ta, kn]) for (const lang of ['en', 'ta', 'kn', 'x-default']) assert.ok(read(f).includes('hreflang="' + lang + '" href="https://sevago.co.in'), f + ' hreflang ' + lang);
+    for (const f of [ta, kn]) assert.match(read(f), /class="draft">[^<]*needs native review/);
+  }
+});
+
+test('sitemap lists every page and robots.txt points to it', () => {
   const sm = read('sitemap.xml');
-  for (const p of pages) assert.ok(sm.includes(`<loc>https://sevago.co.in${urlOf(p)}</loc>`), 'missing in sitemap: ' + urlOf(p));
-  assert.ok(sm.includes('<loc>https://sevago.co.in/</loc>'));
+  for (const p of pages) assert.ok(sm.includes(`<loc>${urlOf(p)}</loc>`), 'missing in sitemap: ' + urlOf(p));
+  for (const m of sm.matchAll(/<loc>https:\/\/sevago\.co\.in([^<]*)<\/loc>/g)) assert.ok(exists(m[1]), 'sitemap URL with no file: ' + m[1]);
   const robots = read('robots.txt');
   assert.match(robots, /Sitemap: https:\/\/sevago\.co\.in\/sitemap\.xml/);
   assert.match(robots, /Disallow: \/admin\//);
   assert.match(robots, /Disallow: \/api\//);
 });
 
-test('internal links resolve (files, clean URLs and #anchors) on every page', () => {
-  const files = htmlFiles();
-  const exists = (urlPath) => {
-    const p = urlPath.replace(/^\//, '').replace(/\/$/, '');
-    if (p === '') return 'index.html';
-    for (const c of [p, p + '.html', p + '/index.html']) if (fs.existsSync(path.join(ROOT, c)) && fs.statSync(path.join(ROOT, c)).isFile()) return c;
-    return null;
-  };
+test('internal links, images and #anchors resolve on every page', () => {
   const bad = [];
-  for (const f of files) {
+  for (const f of htmlFiles()) {
     const html = read(f);
     for (const m of html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)) {
       const href = m[1].replace(/&amp;/g, '&');
@@ -74,14 +91,26 @@ test('internal links resolve (files, clean URLs and #anchors) on every page', ()
       if (!target) { bad.push(f + ' -> ' + href); continue; }
       if (hash && !read(target).includes('id="' + hash + '"')) bad.push(f + ' -> ' + href + ' (anchor missing)');
     }
+    const assets = [...html.matchAll(/(?:src|href)="(\/(?:assets|css|js)\/[^"]+|\/favicon\.png)"/g)].map((m) => m[1]);
+    for (const m of html.matchAll(/srcset="([^"]+)"/g)) assets.push(...m[1].split(',').map((s) => s.trim().split(' ')[0]));
+    for (const a of assets) if (a.startsWith('/') && !fs.existsSync(path.join(ROOT, a))) bad.push(f + ' -> ' + a);
   }
-  assert.deepEqual(bad, []);
+  assert.deepEqual([...new Set(bad)], []);
+});
+
+test('old URLs redirect to pages that exist', () => {
+  for (const r of JSON.parse(read('vercel.json')).redirects) {
+    const [p, hash] = r.destination.split('#');
+    assert.ok(exists(p), r.source + ' -> ' + r.destination);
+    if (hash) assert.ok(read(exists(p)).includes('id="' + hash + '"'), r.destination + ' anchor');
+    assert.ok(!exists(r.source), r.source + ' would hide a real page');
+  }
 });
 
 test('every Google Play link on the site points to one of the two live SevaGo apps', () => {
   const ok = new Set(['com.sevago.app', 'in.sevago.partner']);
   const bad = [];
-  for (const f of htmlFiles().concat(['js/download.js', 'js/site.js', 'seo/site.json'])) {
+  for (const f of htmlFiles().concat(['js/download.js', 'seo/site.json'])) {
     const text = read(f);
     for (const m of text.matchAll(/play\.google\.com\/store\/apps\/details\?id=([A-Za-z0-9._]+)/g)) if (!ok.has(m[1])) bad.push(f + ' ' + m[1]);
     assert.ok(!/initio/.test(text), f + ' still references the dead com.app.initio.sevago listing');
@@ -89,25 +118,22 @@ test('every Google Play link on the site points to one of the two live SevaGo ap
   assert.deepEqual(bad, []);
 });
 
-test('home page: no investor content, no legal popup, no random-dot canvas, working store links', () => {
-  const html = read('index.html');
-  assert.ok(!/investor/i.test(html), 'investor mention left');
-  assert.ok(!html.includes('openLegal') && !html.includes('legalModal'));
-  assert.ok(!html.includes('<canvas id="hero-canvas"'));
-  assert.ok(html.includes('href="/privacy"') && html.includes('href="/terms"'));
-  assert.ok(html.includes('id="stickyCta"') && html.includes('id="journey"') && html.includes('id="services"'));
-  assert.ok(/<div class="hero-art"/.test(html));
-  assert.ok(Buffer.byteLength(html) < 400 * 1024, 'index.html should stay small (images are separate files)');
-  // JS-built CTAs must also use the live apps
-  assert.ok(html.includes("ctaBtn.href='https://play.google.com/store/apps/details?id=in.sevago.partner"));
-  assert.ok(html.includes("ctaBtn.href='https://play.google.com/store/apps/details?id=com.sevago.app"));
+test('pages carry the trust line and no claims SevaGo cannot back', () => {
+  assert.ok(read('index.html').includes('AI helps you describe your task. It never sets your price.'));
+  const banned = [/guarantee/i, /\bbest\b/i, /#1\b/, /instant(ly)?\b/i, /\d+\s*(\+|plus)?\s*partners/i, /within \d+ minutes/i,
+    /in minutes/i, /\bKYC\b/i, /verified Partner/i, /thousands/i, /\bbid(s|ding)?\b/i, /compare offers/i, /₹\s?(?!4,000)\d/];
+  for (const p of pages) {
+    const text = textOf(read(fileOf(p)));
+    for (const re of banned) assert.ok(!re.test(text), fileOf(p) + ' contains ' + re);
+  }
 });
 
-test('landing pages avoid claims SevaGo has not published', () => {
-  const banned = [/guarantee/i, /\bbest\b/i, /#1\b/, /instant(ly)?\b/i, /\d+\s*(\+|plus)?\s*partners/i, /within \d+ minutes/i, /free of cost/i];
+test('nothing loads from another site and every image has alt text and a size', () => {
   for (const p of pages) {
-    const html = read(p.slug ? `coimbatore/${p.slug}.html` : 'coimbatore/index.html');
-    const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
-    for (const re of banned) assert.ok(!re.test(text), (p.slug || 'hub') + ' contains unverified claim ' + re);
+    const file = fileOf(p), html = read(file);
+    assert.ok(!/<(script|img|iframe)\b[^>]*\bsrc="(https?:)?\/\//.test(html), file + ' third-party script or image');
+    assert.ok(!/fonts\.(googleapis|gstatic)/.test(html), file + ' third-party font');
+    for (const m of html.matchAll(/<img\b[^>]*>/g)) assert.match(m[0], /(?=.*\balt=")(?=.*\bwidth=")(?=.*\bheight=")/, file + ' ' + m[0]);
+    assert.ok(!/<img\b[^>]*src="\/assets\/screens\/(?![^>]*loading="lazy")/.test(html), file + ' screenshot not lazy');
   }
 });

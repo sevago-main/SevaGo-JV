@@ -1,26 +1,31 @@
 {
   "cleanUrls": true,
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/site-config.json",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/assets/(fonts|screens|badges)/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
     }
   ],
   "redirects": [
-    {
-      "source": "/privacy-policy",
-      "destination": "/privacy",
-      "permanent": true
-    },
-    {
-      "source": "/terms-and-conditions",
-      "destination": "/terms",
-      "permanent": true
-    }
+    { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
+    { "source": "/terms-and-conditions", "destination": "/terms", "permanent": true },
+    { "source": "/terms-of-service", "destination": "/terms", "permanent": true },
+    { "source": "/tos", "destination": "/terms", "permanent": true },
+    { "source": "/refunds", "destination": "/terms#payments", "permanent": false },
+    { "source": "/refund-policy", "destination": "/terms#payments", "permanent": false },
+    { "source": "/how", "destination": "/how-it-works", "permanent": true },
+    { "source": "/safety-and-verification", "destination": "/safety", "permanent": true },
+    { "source": "/verification", "destination": "/safety", "permanent": true },
+    { "source": "/partners", "destination": "/partner", "permanent": true },
+    { "source": "/become-a-partner", "destination": "/partner", "permanent": true },
+    { "source": "/support", "destination": "/contact", "permanent": true },
+    { "source": "/faqs", "destination": "/faq", "permanent": true },
+    { "source": "/app", "destination": "/#download", "permanent": false },
+    { "source": "/download", "destination": "/#download", "permanent": false }
   ]
 }
